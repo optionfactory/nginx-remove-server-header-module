@@ -9,16 +9,16 @@ ARTIFACT_NAME=$(REPO_NAME)-linux-amd64.so
 
 build: nginx-$(NGINX_VERSION)
 	$(eval moduledir=${PWD})
-	$(eval nginx_flags=$(shell docker run -ti --rm --entrypoint nginx $(DOCKER_IMAGE) -V | grep configure | sed 's/configure arguments://' | sed 's/-D_FORTIFY_SOURCE=2/-U_FORTIFY_SOURCE/'))
+	$(eval nginx_flags=$(shell docker run --rm --entrypoint nginx $(DOCKER_IMAGE) -V 2>&1 | grep configure | sed 's/configure arguments://' | sed 's/-D_FORTIFY_SOURCE=2/-U_FORTIFY_SOURCE/'))
 	echo nginx_flags=${nginx_flags}
 	cd nginx-$(NGINX_VERSION) && ./configure --add-dynamic-module=$(moduledir) $(nginx_flags) && make modules
 	mv $(PWD)/nginx-$(NGINX_VERSION)/objs/opfa_http_remove_server_header_module.so dist/$(ARTIFACT_NAME)
 
 deps:
-	sudo apt install build-essential libpcre3-dev zlib1g-dev libssl-dev
+	sudo apt install build-essential libpcre2-dev zlib1g-dev libssl-dev
 
 nginx-${NGINX_VERSION}:
-	curl -# -j -k -L https://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz | tar xz
+	curl -# -j -L https://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz | tar xz
 
 clean:
 	rm -rf dist/*.so
