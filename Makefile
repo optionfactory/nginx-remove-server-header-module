@@ -1,5 +1,5 @@
-VERSION=1.30.8-1
-NGINX_VERSION=1.30.8
+VERSION=1.30.9-1
+NGINX_VERSION=1.30.9
 DOCKER_IMAGE=optionfactory/debian13-nginx130:262
 REPO_OWNER=optionfactory
 REPO_NAME=nginx-remove-server-header-module
